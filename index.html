@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>REUBEN SMITH — ON-CHAIN VIBE ENGINEER</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Space+Grotesk:wght@300;400;700&display=swap');
+
+    :root {
+      --bg:      #04050f;
+      --panel:   #080b1a;
+      --purple:  #8b5cf6;
+      --violet:  #6d28d9;
+      --green:   #10b981;
+      --teal:    #06b6d4;
+      --pink:    #ec4899;
+      --yellow:  #f59e0b;
+      --dim:     #1e1b4b;
+      --text:    #c7d2fe;
+      --muted:   #4c4f6b;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── CHAIN GRID BACKGROUND ── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(109,40,217,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(109,40,217,.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 48px 48px; }
+    }
+
+    /* ── FLOATING CODE RAIN (canvas) ── */
+    #rain { position:fixed; inset:0; z-index:0; opacity:.18; pointer-events:none; }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orb-drift 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width:500px; height:500px; background:rgba(109,40,217,.18); top:-100px; left:-120px; animation-duration:17s; }
+    .orb-2 { width:400px; height:400px; background:rgba(16,185,129,.12); bottom:-80px; right:-100px; animation-duration:13s; }
+    .orb-3 { width:300px; height:300px; background:rgba(236,72,153,.1); top:40%; left:60%; animation-duration:19s; }
+    @keyframes orb-drift { from { transform:translate(0,0); } to { transform:translate(40px,30px); } }
+
+    /* ── LAYOUT ── */
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 72px 28px;
+    }
+    #hero { max-width: 100%; min-height: 100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+
+    /* ── CHAIN LINK DECORATORS ── */
+    .chain-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 0 auto 32px;
+      opacity: .35;
+    }
+    .chain-link {
+      width: 22px; height: 12px;
+      border: 2px solid var(--purple);
+      border-radius: 6px;
+      margin: 0 -1px;
+    }
+    .chain-link:nth-child(even) { transform: rotate(90deg); border-color: var(--green); }
+
+    /* ── HERO AVATAR ── */
+    .avatar-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 36px;
+    }
+    .avatar-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: conic-gradient(from 0deg, var(--purple), var(--teal), var(--green), var(--pink), var(--purple)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-ring-2 {
+      position: absolute;
+      inset: -22px;
+      border-radius: 50%;
+      border: 1px dashed rgba(139,92,246,.3);
+      animation: spin 10s linear infinite reverse;
+    }
+
+    .avatar-svg {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      background: var(--panel);
+    }
+
+    /* ── HERO TEXT ── */
+    .hero-eyebrow {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      opacity: .9;
+    }
+
+    .hero-name {
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 0%, var(--purple) 50%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-family: 'Fira Code', monospace;
+      font-size: clamp(11px, 2.5vw, 16px);
+      color: var(--purple);
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: #94a3b8;
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    /* ── VIBE METER ── */
+    .vibe-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(139,92,246,.1);
+      border: 1px solid rgba(139,92,246,.3);
+      padding: 10px 20px;
+      border-radius: 4px;
+      margin-bottom: 40px;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--purple);
+    }
+    .vibe-blocks {
+      display: flex;
+      gap: 3px;
+    }
+    .vibe-block {
+      width: 8px; height: 16px;
+      background: var(--purple);
+      animation: vibePulse .6s ease-in-out infinite alternate;
+    }
+    .vibe-block:nth-child(2) { animation-delay:.1s; }
+    .vibe-block:nth-child(3) { animation-delay:.2s; height:20px; background:var(--teal); }
+    .vibe-block:nth-child(4) { animation-delay:.15s; height:24px; background:var(--green); }
+    .vibe-block:nth-child(5) { animation-delay:.05s; height:18px; }
+    .vibe-block:nth-child(6) { animation-delay:.25s; height:22px; background:var(--pink); }
+    .vibe-block:nth-child(7) { animation-delay:.1s;  height:14px; }
+    @keyframes vibePulse { from { opacity:.4; transform:scaleY(.7); } to { opacity:1; transform:scaleY(1); } }
+
+    /* ── TOKEN STATS ── */
+    .token-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .token {
+      background: rgba(8,11,26,.9);
+      border: 1px solid var(--dim);
+      padding: 16px 24px;
+      text-align: center;
+      min-width: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .token::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+    }
+    .token-val {
+      font-family: 'Fira Code', monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      display: block;
+    }
+    .token-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    /* ── SECTION HEADERS ── */
+    .sec-header {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--green);
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sec-header::before { content: '//'; color: var(--muted); }
+    .sec-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--dim), transparent);
+    }
+
+    /* ── TERMINAL BLOCK ── */
+    .terminal {
+      background: #020408;
+      border: 1px solid var(--dim);
+      border-radius: 4px;
+      margin-bottom: 48px;
+      overflow: hidden;
+    }
+    .terminal-bar {
+      background: #0d1117;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--dim);
+    }
+    .dot { width:10px; height:10px; border-radius:50%; }
+    .dot-r { background:#ff5f57; }
+    .dot-y { background:#ffbd2e; }
+    .dot-g { background:#28ca41; }
+    .terminal-title { font-family:'Fira Code',monospace; font-size:10px; color:var(--muted); margin-left:8px; }
+    .terminal-body { padding: 24px; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 2; }
+    .t-prompt { color: var(--green); }
+    .t-cmd    { color: #e2e8f0; }
+    .t-out    { color: var(--muted); }
+    .t-val    { color: var(--purple); }
+    .t-str    { color: var(--teal); }
+    .t-cursor { display:inline-block; width:8px; height:14px; background:var(--green); animation:blink .8s step-end infinite; vertical-align:middle; }
+    @keyframes blink { 50% { opacity:0; } }
+
+    /* ── SOUL MACHINES BLOCK ── */
+    .chain-block {
+      border: 1px solid rgba(139,92,246,.4);
+      padding: 32px;
+      position: relative;
+      margin-bottom: 48px;
+      background: linear-gradient(135deg, rgba(109,40,217,.06), rgba(6,182,212,.04));
+    }
+    .chain-block-label {
+      position: absolute;
+      top: -10px; left: 20px;
+      background: var(--bg);
+      padding: 0 12px;
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      color: var(--purple);
+      letter-spacing: 2px;
+    }
+    .chain-block h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .chain-block p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.9;
+    }
+    .chain-block .impact {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .impact-pill {
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      padding: 6px 12px;
+      border-radius: 2px;
+      border: 1px solid;
+    }
+    .impact-pill.purple { color: var(--purple); border-color: var(--purple); background: rgba(139,92,246,.08); }
+    .impact-pill.green  { color: var(--green);  border-color: var(--green);  background: rgba(16,185,129,.08); }
+    .impact-pill.teal   { color: var(--teal);   border-color: var(--teal);   background: rgba(6,182,212,.08); }
+    .impact-pill.pink   { color: var(--pink);   border-color: var(--pink);   background: rgba(236,72,153,.08); }
+
+    /* ── NFT PROJECT CARDS ── */
+    .nft-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .nft-card {
+      background: var(--panel);
+      border: 1px solid var(--dim);
+      padding: 0;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      position: relative;
+    }
+    .nft-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+      box-shadow: 0 12px 40px rgba(109,40,217,.2);
+    }
+    .nft-art {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .nft-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 40%, var(--panel));
+    }
+    .nft-body { padding: 18px; }
+    .nft-id {
+      font-family: 'Fira Code', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+    .nft-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .nft-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+    .nft-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+    }
+    .nft-chain { color: var(--green); }
+    .nft-badge { color: var(--purple); }
+
+    /* ART BACKGROUNDS */
+    .art-soul   { background: linear-gradient(135deg, #0d0730, #1a0550, #0d1b4e); }
+    .art-squshy { background: linear-gradient(135deg, #0a2714, #021a0e, #0a2330); }
+    .art-boost  { background: linear-gradient(135deg, #1a0520, #2d0a0a, #1a1500); }
+    .art-easy   { background: linear-gradient(135deg, #0d1b3e, #0a1530, #0d2430); }
+    .art-agent  { background: linear-gradient(135deg, #1a0d30, #0a1520, #001a1a); }
+    .art-prod   { background: linear-gradient(135deg, #1a0730, #0d0530, #001520); }
+
+    /* ── SKILLS GRID ── */
+    .skill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      padding: 8px 14px;
+      border: 1px solid var(--dim);
+      color: var(--text);
+      background: var(--panel);
+      transition: border-color .2s, color .2s;
+      cursor: default;
+    }
+    .skill-tag:hover { border-color: var(--purple); color: var(--purple); }
+    .skill-tag.hot { border-color: rgba(139,92,246,.4); color: var(--purple); }
+    .skill-tag.chain { border-color: rgba(16,185,129,.4); color: var(--green); }
+    .skill-tag.ai { border-color: rgba(6,182,212,.4); color: var(--teal); }
+
+    /* ── LINKS ── */
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 14px 22px;
+      border: 1px solid var(--dim);
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--text);
+      background: var(--panel);
+      transition: all .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--c1, var(--purple)), var(--c2, var(--teal)));
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .link-pill:hover::before { opacity: .1; }
+    .link-pill:hover { border-color: var(--c1, var(--purple)); color: #fff; transform: translateY(-2px); }
+    .link-pill span { position: relative; z-index: 1; }
+    .link-pill .icon { font-size: 18px; position: relative; z-index: 1; }
+
+    .lp-purple { --c1: var(--purple); --c2: var(--pink); }
+    .lp-green  { --c1: var(--green);  --c2: var(--teal); }
+    .lp-teal   { --c1: var(--teal);   --c2: var(--purple); }
+    .lp-pink   { --c1: var(--pink);   --c2: var(--yellow); }
+    .lp-yellow { --c1: var(--yellow); --c2: var(--green); }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--purple), var(--green), var(--teal));
+    }
+    .tl-item { position: relative; margin-bottom: 36px; }
+    .tl-dot {
+      position: absolute;
+      left: -25px; top: 4px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--purple);
+    }
+    .tl-dot.green { border-color: var(--green); }
+    .tl-dot.teal  { border-color: var(--teal); }
+    .tl-date {
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .tl-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .tl-role {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--purple);
+      margin-bottom: 8px;
+    }
+    .tl-desc {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid var(--dim);
+    }
+    .footer-hash {
+      font-family: 'Fira Code', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+    .footer-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--purple);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dim));
+    }
+    .divider::after { background: linear-gradient(90deg, var(--dim), transparent); }
+    .divider-txt {
+      font-family: 'Fira Code', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width:600px) {
+      .token-bar { gap:12px; }
+      .token { padding:12px 16px; min-width:80px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<canvas id="rain"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="hero">
+
+  <div class="chain-row">
+    <div class="chain-link"></div><div class="chain-link"></div><div class="chain-link"></div>
+    <div class="chain-link"></div><div class="chain-link"></div><div class="chain-link"></div>
+    <div class="chain-link"></div><div class="chain-link"></div><div class="chain-link"></div>
+  </div>
+
+  <div class="hero-eyebrow">0xREUBEN.ETH &nbsp;·&nbsp; NEW ZEALAND &nbsp;·&nbsp; GMT+13</div>
+
+  <div class="avatar-wrap">
+    <div class="avatar-ring-2"></div>
+    <div class="avatar-ring"></div>
+    <div class="avatar-svg">
+      <!-- Pixel-art avatar with blockchain / vibe aesthetic -->
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+        <!-- BG gradient -->
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1a0d40"/>
+            <stop offset="100%" stop-color="#04050f"/>
+          </radialGradient>
+          <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6d28d9"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+        <rect width="180" height="180" fill="url(#bgGrad)"/>
+        <!-- Floating hex decorations -->
+        <text x="16"  y="32"  font-size="14" fill="#8b5cf6" opacity=".4" font-family="monospace">⬡</text>
+        <text x="145" y="50"  font-size="11" fill="#10b981" opacity=".4" font-family="monospace">⬡</text>
+        <text x="20"  y="150" font-size="10" fill="#06b6d4" opacity=".3" font-family="monospace">⬡</text>
+        <text x="150" y="155" font-size="13" fill="#8b5cf6" opacity=".35" font-family="monospace">⬡</text>
+        <!-- body -->
+        <rect x="58" y="112" width="64" height="56" fill="url(#shirtGrad)" rx="4"/>
+        <!-- collar -->
+        <polygon points="82,112 98,112 92,126 88,126" fill="rgba(255,255,255,.15)"/>
+        <!-- neck -->
+        <rect x="82" y="100" width="16" height="14" fill="#e8b89a" rx="2"/>
+        <!-- head -->
+        <rect x="62" y="60"  width="56" height="44" fill="#e8b89a" rx="6"/>
+        <!-- hair — dark, swept -->
+        <rect x="60" y="56"  width="60" height="16" fill="#2d1b4e" rx="4"/>
+        <rect x="56" y="60"  width="10" height="20" fill="#2d1b4e" rx="3"/>
+        <rect x="114" y="60" width="8"  height="14" fill="#2d1b4e" rx="3"/>
+        <!-- eyes — glowing teal -->
+        <ellipse cx="80" cy="80" rx="6" ry="5" fill="#020b18"/>
+        <ellipse cx="100" cy="80" rx="6" ry="5" fill="#020b18"/>
+        <circle cx="80" cy="80" r="3" fill="#06b6d4"/>
+        <circle cx="100" cy="80" r="3" fill="#06b6d4"/>
+        <circle cx="81" cy="79" r="1" fill="#fff" opacity=".9"/>
+        <circle cx="101" cy="79" r="1" fill="#fff" opacity=".9"/>
+        <!-- subtle smile -->
+        <path d="M83 92 Q90 97 97 92" stroke="#c47a5a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- vibe headphones -->
+        <path d="M62 72 Q58 65 62 60" stroke="#8b5cf6" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="57" y="59" width="8" height="14" fill="#6d28d9" rx="3"/>
+        <path d="M118 72 Q122 65 118 60" stroke="#8b5cf6" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="115" y="59" width="8" height="14" fill="#6d28d9" rx="3"/>
+        <!-- chain necklace -->
+        <path d="M78 112 Q90 118 102 112" stroke="#f59e0b" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+        <!-- blockchain hex on shirt -->
+        <text x="84" y="140" font-size="18" fill="rgba(255,255,255,.2)" text-anchor="middle" font-family="monospace">⬡</text>
+        <!-- arms -->
+        <rect x="38" y="112" width="22" height="40" fill="#6d28d9" rx="4"/>
+        <rect x="120" y="112" width="22" height="40" fill="#6d28d9" rx="4"/>
+        <!-- hands -->
+        <ellipse cx="49"  cy="156" rx="10" ry="8" fill="#e8b89a"/>
+        <ellipse cx="131" cy="156" rx="10" ry="8" fill="#e8b89a"/>
+        <!-- sparkles -->
+        <text x="32"  y="95"  font-size="10" fill="#8b5cf6" opacity=".8">✦</text>
+        <text x="140" y="100" font-size="8"  fill="#10b981" opacity=".8">✦</text>
+        <text x="25"  y="130" font-size="7"  fill="#06b6d4" opacity=".7">✦</text>
+      </svg>
+    </div>
+  </div>
+
+  <h1 class="hero-name">Reuben Smith</h1>
+  <p class="hero-title">agentic_systems_engineer() &nbsp;·&nbsp; on_chain_since_2017 &nbsp;·&nbsp; vibe_first_always</p>
+
+  <p class="hero-bio">
+    Full-stack wizard and blockchain native who spent 6 years at Soul Machines sculpting
+    AI digital humans — then went independent to ship agentic systems, smart contracts,
+    and whatever the vibe demands. Builds with agents. Ships with feeling.
+  </p>
+
+  <div class="vibe-meter">
+    <span>VIBE LEVEL</span>
+    <div class="vibe-blocks">
+      <div class="vibe-block"></div>
+      <div class="vibe-block"></div>
+      <div class="vibe-block"></div>
+      <div class="vibe-block"></div>
+      <div class="vibe-block"></div>
+      <div class="vibe-block"></div>
+      <div class="vibe-block"></div>
+    </div>
+    <span style="color:var(--green)">MAXIMUM</span>
+  </div>
+
+  <div class="token-bar">
+    <div class="token"><span class="token-val">6</span><span class="token-label">YEARS AT SOUL MACHINES</span></div>
+    <div class="token"><span class="token-val">30m</span><span class="token-label">AVATAR PIPELINE (WAS 6 MO)</span></div>
+    <div class="token"><span class="token-val">ETH</span><span class="token-label">CHAIN OF CHOICE</span></div>
+    <div class="token"><span class="token-val">∞</span><span class="token-label">VIBE TOKENS</span></div>
+  </div>
+
+</section>
+
+<div class="divider"><span class="divider-txt">// ORIGIN_BLOCK</span></div>
+
+<!-- ══════════════════════════════════════
+     SOUL MACHINES LORE
+══════════════════════════════════════ -->
+<section id="origin">
+  <div class="sec-header">LEGENDARY_QUEST</div>
+
+  <div class="chain-block">
+    <span class="chain-block-label">BLOCK #0001 — SOUL MACHINES (2018–2024)</span>
+    <h3>⚙ Six Years Building Digital Humans</h3>
+    <p>
+      When Soul Machines — the Auckland deep-tech company making autonomous, emotionally responsive
+      digital humans — needed someone to architect the backend magic, Reuben was on the team.
+      He designed the <strong style="color:#c4b5fd">conversational architecture</strong> that coordinated parallel
+      backend agents in real-time, and rebuilt the entire <strong style="color:#c4b5fd">Digital Human Creation Pipeline</strong>
+      from scratch — collapsing a <strong style="color:#6ee7b7">6-month process into 30 minutes</strong>.
+      That's not a speedup. That's a different dimension.
+    </p>
+    <div class="impact">
+      <span class="impact-pill purple">Conversational AI Architecture</span>
+      <span class="impact-pill green">3D Asset Pipeline → Unity</span>
+      <span class="impact-pill teal">OpenGL → Real-time Rendering</span>
+      <span class="impact-pill pink">6 Months → 30 Minutes ⚡</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-txt">// VIBE_CODING_PROTOCOL</span></div>
+
+<!-- ══════════════════════════════════════
+     VIBE CODING TERMINAL
+══════════════════════════════════════ -->
+<section id="vibe">
+  <div class="sec-header">VIBE_CODING_MANIFESTO</div>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="terminal-title">reuben@vibestation:~</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">❯ </span><span class="t-cmd">cat philosophy.md</span></div>
+      <br/>
+      <div><span class="t-out"># </span><span class="t-val">The Vibe Coder's Creed</span></div>
+      <br/>
+      <div><span class="t-out">1. </span><span class="t-str">Declarative skills</span><span class="t-out"> over deterministic tools</span></div>
+      <div><span class="t-out">2. </span><span class="t-str">Durable workflows</span><span class="t-out"> over brittle scripts</span></div>
+      <div><span class="t-out">3. </span><span class="t-str">Agents do the labour</span><span class="t-out">, humans hold the gate</span></div>
+      <div><span class="t-out">4. </span><span class="t-str">Verify against real systems</span><span class="t-out">, never mock reality</span></div>
+      <div><span class="t-out">5. </span><span class="t-str">Ship with feeling</span><span class="t-out"> — the vibe IS the product</span></div>
+      <br/>
+      <div><span class="t-prompt">❯ </span><span class="t-cmd">node --input-type=module &lt;&lt;&lt; "import vibe from './reuben'; console.log(vibe.level)"</span></div>
+      <div><span class="t-val">MAXIMUM</span></div>
+      <br/>
+      <div><span class="t-prompt">❯ </span><span class="t-cmd">cast call 0xREUBEN.eth "getVibeLevel()" --rpc-url mainnet</span></div>
+      <div><span class="t-val">0x000000000000000000000000000000000000000000000000000000OVER9000</span></div>
+      <br/>
+      <div><span class="t-prompt">❯ </span><span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-txt">// ON_CHAIN_PROJECTS</span></div>
+
+<!-- ══════════════════════════════════════
+     PROJECTS (NFT CARD STYLE)
+══════════════════════════════════════ -->
+<section id="projects">
+  <div class="sec-header">DEPLOYED_CONTRACTS</div>
+
+  <div class="nft-grid">
+
+    <a class="nft-card" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <div class="nft-art art-soul">🤖</div>
+      <div class="nft-body">
+        <div class="nft-id">BLOCK #0001 &nbsp;·&nbsp; 2018–2024</div>
+        <div class="nft-name">Soul Machines</div>
+        <div class="nft-desc">6 years deep in the digital human engine room. Conversational AI, real-time 3D pipelines, and the magic that made avatars feel alive.</div>
+      </div>
+      <div class="nft-footer"><span class="nft-chain">⬡ SOUL_CHAIN</span><span class="nft-badge">LEGENDARY</span></div>
+    </a>
+
+    <a class="nft-card" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <div class="nft-art art-squshy">🔗</div>
+      <div class="nft-body">
+        <div class="nft-id">BLOCK #0002 &nbsp;·&nbsp; BLOCKCHAIN</div>
+        <div class="nft-name">Squshy Agency</div>
+        <div class="nft-desc">Blockchain and digital art clients. Smart contract recovery, browser games with NFT integration. Solidity on Ethereum + Polygon, assets on IPFS.</div>
+      </div>
+      <div class="nft-footer"><span class="nft-chain">⬡ ETH + POLYGON</span><span class="nft-badge">SOLIDITY</span></div>
+    </a>
+
+    <a class="nft-card" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <div class="nft-art art-boost">📸</div>
+      <div class="nft-body">
+        <div class="nft-id">BLOCK #0003 &nbsp;·&nbsp; GENERATIVE AI</div>
+        <div class="nft-name">ProductBoost</div>
+        <div class="nft-desc">Stable Diffusion pipeline for marketing-ready product photography. Next.js, Supabase, Stripe, Replicate — processed real payments before wind-down.</div>
+      </div>
+      <div class="nft-footer"><span class="nft-chain">⬡ DIFFUSION_NET</span><span class="nft-badge">SHIPPED</span></div>
+    </a>
+
+    <a class="nft-card" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <div class="nft-art art-easy">🛡</div>
+      <div class="nft-body">
+        <div class="nft-id">BLOCK #0004 &nbsp;·&nbsp; 2026–NOW</div>
+        <div class="nft-name">EasyAudit</div>
+        <div class="nft-desc">Founding engineer. Built an AI compliance officer that achieved SOC 2 Type II in 3–4 weeks vs. the industry standard 3–6 months. Python agents, TypeScript API, multi-tenant Postgres.</div>
+      </div>
+      <div class="nft-footer"><span class="nft-chain">⬡ COMPLIANCE_CHAIN</span><span class="nft-badge">LIVE</span></div>
+    </a>
+
+    <a class="nft-card" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <div class="nft-art art-agent">🤝</div>
+      <div class="nft-body">
+        <div class="nft-id">BLOCK #0005 &nbsp;·&nbsp; 2024–2025</div>
+        <div class="nft-name">Veita (→ EasyAudit)</div>
+        <div class="nft-desc">Lead engineer. Policy retrieval grounded in user context via HRIS. Legacy document OCR and structural extraction. Acquired by EasyAudit early 2026.</div>
+      </div>
+      <div class="nft-footer"><span class="nft-chain">⬡ ACQUIRED</span><span class="nft-badge">TORONTO</span></div>
+    </a>
+
+    <a class="nft-card" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <div class="nft-art art-prod">🎓</div>
+      <div class="nft-body">
+        <div class="nft-id">BLOCK #0006 &nbsp;·&nbsp; ORIGIN</div>
+        <div class="nft-name">Media Design School</div>
+        <div class="nft-desc">BA in 3D Animation & Visual Effects — the reason his code has soul. Blender, Maya, After Effects. Art school + CS = dangerous combination.</div>
+      </div>
+      <div class="nft-footer"><span class="nft-chain">⬡ NZ</span><span class="nft-badge">ART + CODE</span></div>
+    </a>
+
+  </div>
+</section>
+
+<div class="divider"><span class="divider-txt">// SKILL_INVENTORY</span></div>
+
+<!-- ══════════════════════════════════════
+     SKILLS
+══════════════════════════════════════ -->
+<section id="skills">
+  <div class="sec-header">SKILL_INVENTORY</div>
+
+  <p style="font-family:'Fira Code',monospace;font-size:10px;color:var(--muted);margin-bottom:20px;">
+    // hover to inspect &nbsp;|&nbsp; <span style="color:var(--purple)">■</span> hot &nbsp;<span style="color:var(--green)">■</span> on-chain &nbsp;<span style="color:var(--teal)">■</span> AI/ML
+  </p>
+
+  <div class="skill-grid">
+    <span class="skill-tag chain">Solidity</span>
+    <span class="skill-tag chain">Ethereum</span>
+    <span class="skill-tag chain">Polygon</span>
+    <span class="skill-tag chain">IPFS</span>
+    <span class="skill-tag chain">Smart Contracts</span>
+    <span class="skill-tag chain">NFT Integration</span>
+    <span class="skill-tag ai">LangChain</span>
+    <span class="skill-tag ai">Claude API</span>
+    <span class="skill-tag ai">OpenAI</span>
+    <span class="skill-tag ai">Gemini</span>
+    <span class="skill-tag ai">Langfuse</span>
+    <span class="skill-tag ai">DeepEval</span>
+    <span class="skill-tag ai">Stable Diffusion</span>
+    <span class="skill-tag hot">TypeScript</span>
+    <span class="skill-tag hot">Python</span>
+    <span class="skill-tag hot">Go</span>
+    <span class="skill-tag">JavaScript</span>
+    <span class="skill-tag">C#</span>
+    <span class="skill-tag hot">Next.js</span>
+    <span class="skill-tag">React</span>
+    <span class="skill-tag">FastAPI</span>
+    <span class="skill-tag">Tailwind</span>
+    <span class="skill-tag hot">AWS (CDK, Lambda, Fargate)</span>
+    <span class="skill-tag">GCP</span>
+    <span class="skill-tag">Docker</span>
+    <span class="skill-tag">Vercel</span>
+    <span class="skill-tag hot">Temporal</span>
+    <span class="skill-tag">Celery</span>
+    <span class="skill-tag">RabbitMQ</span>
+    <span class="skill-tag">PostgreSQL</span>
+    <span class="skill-tag">MongoDB</span>
+    <span class="skill-tag">Supabase</span>
+    <span class="skill-tag">Unity</span>
+    <span class="skill-tag">Blender</span>
+    <span class="skill-tag">OpenGL</span>
+    <span class="skill-tag">After Effects</span>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-txt">// CHAIN_HISTORY</span></div>
+
+<!-- ══════════════════════════════════════
+     TIMELINE
+══════════════════════════════════════ -->
+<section id="timeline">
+  <div class="sec-header">TRANSACTION_HISTORY</div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2026 → PRESENT</div>
+      <div class="tl-title">EasyAudit</div>
+      <div class="tl-role">Founding Engineer &nbsp;·&nbsp; USA, Remote</div>
+      <div class="tl-desc">Full-stack AI Compliance Officer. SOC 2 Type II in 3–4 weeks. Multi-tenant Postgres, Python agent services, Next.js dashboards.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-date">2024 → 2025</div>
+      <div class="tl-title">Veita</div>
+      <div class="tl-role">Lead Engineer &nbsp;·&nbsp; Toronto, Remote</div>
+      <div class="tl-desc">Policy AI grounded in real HRIS context. Legacy doc OCR. Acquired by EasyAudit early 2026.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot teal"></div>
+      <div class="tl-date">2018 → 2024</div>
+      <div class="tl-title">Soul Machines</div>
+      <div class="tl-role">Senior Software Engineer &nbsp;·&nbsp; Auckland, NZ</div>
+      <div class="tl-desc">6 years. Conversational architecture for AI digital humans. Rebuilt the entire 3D asset pipeline for Unity. Cut avatar creation from 6 months to 30 minutes.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-date">ONGOING</div>
+      <div class="tl-title">Squshy</div>
+      <div class="tl-role">Founder &nbsp;·&nbsp; Blockchain + Digital Art Agency</div>
+      <div class="tl-desc">Smart contract recovery, NFT browser games, Solidity on Ethereum & Polygon, IPFS asset storage. Where the chain meets the canvas.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2015 → 2017</div>
+      <div class="tl-title">Media Design School</div>
+      <div class="tl-role">BA — 3D Animation & Visual Effects &nbsp;·&nbsp; Auckland, NZ</div>
+      <div class="tl-desc">Where the art brain got wired up. Blender, Maya, After Effects. The creative foundation underneath all the code.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider-txt">// FIND_ON_CHAIN</span></div>
+
+<!-- ══════════════════════════════════════
+     LINKS
+══════════════════════════════════════ -->
+<section id="links">
+  <div class="sec-header">PORTALS</div>
+
+  <div class="link-row">
+    <a class="link-pill lp-purple" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <span class="icon">🌐</span>
+      <span>reuben-smith.com</span>
+    </a>
+    <a class="link-pill lp-teal" href="https://www.linkedin.com/in/reuben-j-smith/" target="_blank" rel="noopener">
+      <span class="icon">💼</span>
+      <span>LinkedIn</span>
+    </a>
+    <a class="link-pill lp-green" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <span class="icon">⬡</span>
+      <span>Blockchain Work</span>
+    </a>
+    <a class="link-pill lp-pink" href="https://www.reuben-smith.com/" target="_blank" rel="noopener">
+      <span class="icon">🤖</span>
+      <span>AI Projects</span>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-hash">0xREUBEN &nbsp;·&nbsp; BLOCK #∞ &nbsp;·&nbsp; CONFIRMED &nbsp;·&nbsp; IMMUTABLE</div>
+  <div class="footer-tag">// built on vibes &nbsp;·&nbsp; deployed on-chain &nbsp;·&nbsp; never rugged</div>
+</footer>
+
+<script>
+  // ── CHAIN CODE RAIN ──
+  const canvas = document.getElementById('rain');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const CHARS = '0123456789ABCDEFabcdef⬡⬢✦∞ΞΔ∂≡';
+  const COL_W = 22;
+  let cols = [];
+
+  function initCols() {
+    cols = [];
+    const n = Math.ceil(canvas.width / COL_W);
+    for (let i = 0; i < n; i++) {
+      cols.push({
+        y: Math.random() * -canvas.height,
+        speed: Math.random() * 1.5 + 0.5,
+        color: Math.random() > 0.6 ? '#8b5cf6' : Math.random() > 0.5 ? '#10b981' : '#06b6d4',
+      });
+    }
+  }
+  initCols();
+  window.addEventListener('resize', initCols);
+
+  function draw() {
+    ctx.fillStyle = 'rgba(4,5,15,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    cols.forEach((col, i) => {
+      ctx.fillStyle = col.color;
+      ctx.font = '13px "Fira Code", monospace';
+      const char = CHARS[Math.floor(Math.random() * CHARS.length)];
+      ctx.fillText(char, i * COL_W, col.y);
+      col.y += col.speed;
+      if (col.y > canvas.height + 20) {
+        col.y = Math.random() * -200;
+        col.speed = Math.random() * 1.5 + 0.5;
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+
+</body>
+</html>
