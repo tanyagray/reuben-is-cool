@@ -1,0 +1,22 @@
+{
+  "name": "reuben-is-cool-ad",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render ReubenAd out/reuben-ad.mp4",
+    "generate-audio": "node scripts/generate-audio.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242",
+    "@remotion/cli": "^4.0.242",
+    "@remotion/media-utils": "^4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.3"
+  }
+}
